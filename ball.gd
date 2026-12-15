@@ -118,7 +118,7 @@ func _make_fade_curve() -> Curve:
 
 
 func _apply_skin() -> void:
-	var skin := SkinDB.get_skin(skin_id)
+	var skin : BallSkin = SkinDB.get_skin(skin_id)
 	_mesh.mesh = skin.mesh_override if skin.mesh_override else _default_mesh
 	_mesh.material_override = skin.material
 
@@ -154,7 +154,7 @@ func _process(delta: float) -> void:
 	else:
 		_hat_mount.rotation = _hat_mount.rotation.lerp(Vector3.ZERO, 8.0 * delta)
 
-	var skin := SkinDB.get_skin(skin_id)
+	var skin : BallSkin = SkinDB.get_skin(skin_id)
 	_trail.emitting = skin.trail_enabled and not is_sinking and speed_sync > 1.8
 
 
