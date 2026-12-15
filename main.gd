@@ -676,7 +676,7 @@ func _start_dedicated_server() -> void:
 	if OS.has_environment("PORT"):
 		port = int(OS.get_environment("PORT"))
 	var peer := WebSocketMultiplayerPeer.new()
-	var err := peer.create_server(port' "0.0.0.0")
+	var err := peer.create_server(port, "0.0.0.0")
 	if err != OK:
 		push_error("Dedicated server failed on port %d: %d" % [port, err])
 		return
