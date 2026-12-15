@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cbul8foxijxb6"]
+
+[ext_resource type="Script" uid="uid://by7s8bfnhfovo" path="res://ball.gd" id="1_x8fbi"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_arvj2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_cn8mm"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_41u45"]
+
+[node name="Ball" type="RigidBody3D" unique_id=1166649559]
+script = ExtResource("1_x8fbi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=161382445]
+shape = SubResource("SphereShape3D_arvj2")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1088394021]
+mesh = SubResource("SphereMesh_cn8mm")
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="." unique_id=744737824]
+replication_config = SubResource("SceneReplicationConfig_41u45")
