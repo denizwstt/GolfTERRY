@@ -8,7 +8,7 @@ const MAX_DRAG := 230.0
 const AIM_DOTS := 12
 const ZOOM_PRESETS := [1.0, 1.35, 2.1]
 const ZOOM_NAMES := ["YAKIN", "ORTA", "GENİŞ"]
-const BALL_SCENE := preload("res://Ball.tscn")
+const BALL_SCENE := preload("res://ball.tscn")
 const MAPS_SCRIPT := preload("res://Maps.gd")
 
 @onready var balls: Node3D = $Balls
