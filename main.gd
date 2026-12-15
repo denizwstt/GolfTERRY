@@ -179,7 +179,7 @@ func _fill_skin_options(opt: OptionButton) -> void:
 	opt.add_item("Top: Otomatik (Karışık)")
 	opt.set_item_metadata(0, "")
 	for sid in SkinDB.get_all_ids():
-		var sk := SkinDB.get_skin(sid)
+		var sk : BallSkin = SkinDB.get_skin(sid)
 		opt.add_item("Top: " + sk.display_name)
 		opt.set_item_metadata(opt.item_count - 1, sid)
 
@@ -676,7 +676,7 @@ func _start_dedicated_server() -> void:
 	if OS.has_environment("PORT"):
 		port = int(OS.get_environment("PORT"))
 	var peer := WebSocketMultiplayerPeer.new()
-	var err := peer.create_server(port)
+	var err := peer.create_server(port' "0.0.0.0")
 	if err != OK:
 		push_error("Dedicated server failed on port %d: %d" % [port, err])
 		return
@@ -984,7 +984,7 @@ func _sync_timer(sec: int) -> void:
 func _add_ball(id: int, chosen_skin := "") -> void:
 	var skin_to_use := chosen_skin
 	if skin_to_use.is_empty():
-		var all_ids := SkinDB.get_all_ids()
+		var all_ids : Array = SkinDB.get_all_ids()
 		skin_to_use = str(all_ids[_next_skin_idx % all_ids.size()])
 		_next_skin_idx += 1
 
